@@ -8,6 +8,12 @@
 
 在线阅读：<https://bearkid6.github.io/golive-cn/>
 
+站点文件已经在 `docs/`。当前推送用的令牌不能改仓库设置（接口返回 403），所以 Pages、主页和 Topics 需要仓库所有者在网页上点一次：
+
+1. Settings → Pages：Source 选 Deploy from a branch，Branch 选 `main`，文件夹选 `/docs`，保存。
+2. 仓库 About：Website 填 `https://bearkid6.github.io/golive-cn/`。
+3. Topics 填：`indie-hacker`、`payment`、`icp`、`china`、`developer-guide`、`agent-skills`、`chinese`。
+
 ## 目录
 
 - [快速决策](#快速决策)
