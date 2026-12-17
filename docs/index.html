@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>中国个人开发者上线与收款手册</title>
+  <meta name="description" content="用官方页面帮你判断：要不要备案，以及没有执照时有哪些收款路径可以核对。">
+  <link rel="canonical" href="https://bearkid6.github.io/golive-cn/">
+  <style>
+:root {
+  --bg: #f3efe6;
+  --paper: #fffdf8;
+  --ink: #1c1915;
+  --muted: #5f584e;
+  --line: #e3d7c6;
+  --green: #0f5c4c;
+  --green-ink: #08382e;
+  --green-soft: #e6f3ee;
+  --warn: #8c2f1b;
+  --warn-soft: #f8ebe4;
+  --amber: #8a5a12;
+  --amber-soft: #f8f1dc;
+  --shadow: 0 12px 40px rgba(60, 42, 20, 0.06);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 420px at 90% -10%, rgba(15, 92, 76, 0.08), transparent 60%),
+    var(--bg);
+  color: var(--ink);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif;
+  font-size: 17px;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+a { color: var(--green-ink); text-underline-offset: 0.18em; }
+a:hover { color: var(--green); }
+.skip {
+  position: absolute; left: 12px; top: -40px; background: var(--ink); color: white; padding: 8px 12px;
+}
+.skip:focus { top: 12px; z-index: 5; }
+.wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+.banner {
+  background: var(--warn);
+  color: #fff8f4;
+  font-size: 0.95rem;
+}
+.banner .wrap { padding: 12px 0; }
+.banner strong { font-weight: 700; }
+.banner a { color: #fff; }
+.topnav {
+  position: sticky; top: 0; z-index: 4;
+  background: rgba(243, 239, 230, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.topnav .wrap { display: flex; gap: 14px 18px; align-items: center; min-height: 52px; overflow-x: auto; }
+.topnav a { color: var(--ink); text-decoration: none; white-space: nowrap; font-size: 0.95rem; }
+.topnav a:hover { color: var(--green); }
+.hero { padding: 42px 0 12px; }
+.kicker {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  color: var(--muted); font-size: 0.92rem; margin-bottom: 12px;
+}
+.pill {
+  display: inline-flex; align-items: center; border-radius: 999px;
+  padding: 2px 10px; background: var(--green-soft); color: var(--green-ink); font-size: 0.82rem;
+}
+h1 {
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", serif;
+  font-weight: 600; font-size: clamp(2rem, 4.4vw, 3.15rem);
+  line-height: 1.22; letter-spacing: 0.01em; margin: 0 0 12px;
+}
+.lede { font-size: 1.12rem; max-width: 40rem; margin: 0; }
+.quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 28px 0 8px; }
+.quick a {
+  display: block; background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+  padding: 14px 14px 12px; text-decoration: none; color: var(--ink); min-height: 108px;
+  box-shadow: var(--shadow);
+}
+.quick a:hover { border-color: var(--green); }
+.quick small { display: block; color: var(--muted); font-size: 0.82rem; margin-bottom: 6px; }
+.quick strong { display: block; font-weight: 650; line-height: 1.45; }
+section { padding: 28px 0 8px; }
+h2 {
+  font-size: 1.55rem; line-height: 1.35; margin: 0 0 8px;
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", serif;
+  font-weight: 600;
+}
+h3 { font-size: 1.08rem; margin: 0 0 8px; line-height: 1.45; }
+.prose { max-width: 46rem; }
+.prose p, .card p { margin: 0 0 0.8em; }
+.panel {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px;
+}
+.steps { margin: 12px 0 0; padding-left: 1.2em; }
+.steps li { margin: 0.35em 0; }
+.mermaid-box { margin-top: 16px; overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
+table { border-collapse: collapse; width: 100%; min-width: 920px; font-size: 0.92rem; line-height: 1.55; }
+th, td { border-bottom: 1px solid var(--line); padding: 12px 14px; vertical-align: top; text-align: left; }
+th { background: #f7f1e6; font-weight: 650; position: sticky; top: 0; }
+td:first-child, th:first-child { position: sticky; left: 0; background: #fffdf8; min-width: 180px; z-index: 1; }
+th:first-child { background: #f7f1e6; z-index: 2; }
+.hint { color: var(--muted); font-size: 0.88rem; margin: 8px 0 12px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.filters button, .search {
+  border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+  border-radius: 999px; padding: 6px 12px; font: inherit; cursor: pointer;
+}
+.filters button[aria-pressed="true"] { background: var(--green); color: white; border-color: var(--green); }
+.search { border-radius: 12px; min-width: min(100%, 240px); }
+.cards { display: grid; gap: 14px; }
+.card { border: 1px solid var(--line); background: var(--paper); border-radius: 16px; padding: 16px 18px 8px; }
+.card header { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.badge { flex: none; border-radius: 999px; padding: 2px 10px; font-size: 0.8rem; background: var(--green-soft); color: var(--green-ink); }
+.badge.partial { background: var(--amber-soft); color: var(--amber); }
+.badge.unverified { background: var(--warn-soft); color: var(--warn); }
+dl { display: grid; grid-template-columns: 7.5em 1fr; gap: 6px 12px; margin: 10px 0 4px; }
+dt { color: var(--muted); }
+dd { margin: 0; }
+.risk-box { border: 1px solid #e2b2a4; background: var(--warn-soft); border-radius: 16px; padding: 16px 18px; }
+.risk-box h2, .risk-box h3 { color: var(--warn); }
+details { border-top: 1px solid var(--line); padding: 10px 0; }
+details:first-of-type { border-top: 0; }
+summary { cursor: pointer; font-weight: 650; }
+summary:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.pain { color: var(--muted); font-size: 0.92rem; }
+footer { margin: 36px 0 48px; color: var(--muted); font-size: 0.92rem; }
+.sources { padding-left: 1.2em; }
+.sources li { margin: 0.35em 0; }
+.checked, .source-note { display: block; color: var(--muted); font-size: 0.85rem; }
+.count { color: var(--muted); font-size: 0.92rem; }
+@media (max-width: 860px) {
+  .quick { grid-template-columns: 1fr 1fr; }
+  dl { grid-template-columns: 1fr; gap: 0 0; }
+  dt { margin-top: 8px; }
+  body { font-size: 16.5px; }
+}
+@media (max-width: 560px) {
+  .quick { grid-template-columns: 1fr; }
+  .wrap { width: min(1120px, calc(100% - 20px)); }
+}
+@media print {
+  .topnav, .filters, .banner { position: static; }
+  details { break-inside: avoid; }
+  details[open] summary ~ * { display: block; }
+}
+</style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <div class="banner">
+    <div class="wrap"><strong>非法律、财务或税务建议。</strong> 这不是法律、财务或税务建议。本手册只整理公开发布的官方页面，不代表作者办过备案或收过款。费率、限额和政策会变，核对日期过了就要重看原文。数字和链接对不上官方页面时，以官方为准。</div>
+  </div>
+  <nav class="topnav" aria-label="页内">
+    <div class="wrap">
+      <a href="#decision">决策</a>
+      <a href="#filing">备案</a>
+      <a href="#payments">收款</a>
+      <a href="#faq">问题</a>
+      <a href="#risks">灰色方案</a>
+      <a href="#sources">来源</a>
+      <a href="https://github.com/bearkid6/golive-cn">仓库</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="kicker"><span class="pill">核对日期 2026-12-17</span><span>版本 0.1.0</span></div>
+      <h1>中国个人开发者上线与收款手册</h1>
+      <p class="lede">用官方页面帮你判断：要不要备案，以及没有执照时有哪些收款路径可以核对。</p>
+      <p class="prose">想把小网站、小程序或小工具放到线上，但没有营业执照，也不确定备案和收款该怎么办的中国个人开发者。</p>
+      
+    <div class="quick">
+      <a href="#filing"><small>服务器在国内</small><strong>先看要不要 ICP 备案</strong></a>
+      <a href="#pay-wechat-virtual-individual"><small>个人小程序卖功能</small><strong>看虚拟支付的限额和费率</strong></a>
+      <a href="#payments"><small>没有营业执照</small><strong>看哪些渠道写了个人主体</strong></a>
+      <a href="#risks"><small>有人推荐代收</small><strong>灰色方案只有风险说明</strong></a>
+    </div>
+    
+    </div>
+  </header>
+  <main id="main">
+    <section id="decision">
+      <div class="wrap">
+        <h2>怎么选</h2>
+        <div class="prose">
+          <p>图和下面六步是同一条路径。图用 Mermaid 绘制，不依赖外网字体。看不清图时直接读步骤。</p>
+        </div>
+        
+    <ol class="steps">
+      <li>写清产品放在哪、服务器在哪、收不收费、你是个人还是个体户或公司。</li>
+      <li>自有网站且解析在内地：看非经营性 ICP 备案。解析在境外：看接入商帮助里「通常不做 ICP 备案」那一句，同时看公安备案的不同说法。</li>
+      <li>微信小程序：按微信备案指引办理，不要用网站备案代替。</li>
+      <li>收费时只对照主体对得上的收款条目，并打开该条的官方链接。</li>
+      <li>费率若同时写着标准费率和当前优惠，预算按可能恢复的标准费率来留余量。</li>
+      <li>四方、易支付、个人码聚合不要接入。本节没有做法。</li>
+    </ol>
+    
+        <div class="mermaid-box">
+          <pre class="mermaid">flowchart TD
+  start[&quot;先写清四件事：产品放在哪、服务器在哪、收不收费、主体是什么&quot;]
+  start --&gt; form{&quot;产品放在哪里&quot;}
+  form --&gt;|&quot;爱发电、面包多等平台&quot;| platform[&quot;先看平台帮助页的费率和提现。所得可能要自行申报&quot;]
+  form --&gt;|&quot;微信小程序&quot;| mp[&quot;按微信小程序备案指引办理&quot;]
+  form --&gt;|&quot;自有网站或独立应用&quot;| host{&quot;域名解析到哪里&quot;}
+  host --&gt;|&quot;中国内地&quot;| icp[&quot;办理非经营性 ICP 备案。若收费，再看经营许可&quot;]
+  host --&gt;|&quot;境外&quot;| oversea[&quot;接入商帮助通常写不做 ICP 备案。公安备案另有说法&quot;]
+  mp --&gt; charge{&quot;是否向用户收费&quot;}
+  icp --&gt; charge
+  oversea --&gt; charge
+  charge --&gt;|&quot;不收费&quot;| free[&quot;完成该办的备案，不要接灰色收款&quot;]
+  charge --&gt;|&quot;已有个体户或公司&quot;| licensed[&quot;按微信、支付宝公示的行业费率申请，以核准记录为准&quot;]
+  charge --&gt;|&quot;没有营业执照&quot;| who{&quot;主要向谁收费&quot;}
+  who --&gt;|&quot;小程序内的工具类虚拟商品&quot;| vp[&quot;阅读个人虚拟支付文档。月支付限额 10 万元&quot;]
+  who --&gt;|&quot;创作订阅或数字内容&quot;| creator[&quot;阅读爱发电、面包多的帮助页&quot;]
+  who --&gt;|&quot;自有网站上的国内用户&quot;| sitepay[&quot;阅读支付宝产品说明。个人额度的具体金额未核实&quot;]
+  who --&gt;|&quot;境外用户&quot;| world[&quot;Stripe 不支持中国大陆主体。其余看海外对照表&quot;]
+  vp --&gt; gray[&quot;四方、易支付、个人码聚合：只看风险说明，不要接入&quot;]
+  creator --&gt; gray
+  sitepay --&gt; gray
+  world --&gt; gray
+  licensed --&gt; gray
+  free --&gt; gray
+  platform --&gt; gray</pre>
+        </div>
+      </div>
+    </section>
+    <section id="filing">
+      <div class="wrap">
+        <h2>要不要备案</h2>
+        <div class="prose"><p>下面三列不是同一件事。ICP 备案（非经营性）由省通信管理局通过工业和信息化部备案管理系统办理。公安联网备案在全国互联网安全管理服务平台办理。经营性互联网信息服务和增值电信业务经营许可是许可，不是备案。</p>
+<p>表格按公开条文和官方说明整理，用来缩小范围，不能代替通信管理局、公安机关或律师对你这个产品的判断。各省通信管理局还会要补充材料，本手册没有逐省打开，标为未逐省核实。</p></div>
+        <p class="hint">表格可以横向滑动，首列会停在左侧。</p>
+        <div class="scroll">
+          <table class="matrix">
+            <thead><tr><th scope="col">情形</th><th scope="col">ICP 备案（非经营性）</th><th scope="col">公安联网备案</th><th scope="col">经营性许可 / 增值电信许可证</th></tr></thead>
+            <tbody><tr><th scope="row">个人，自有网站，域名解析到中国内地，不向用户收费</th><td>要办理。规章要求在境内提供非经营性互联网信息服务须备案，未经备案不得从事。备案登记表注明个人开办的，主办单位名称填个人姓名，证件号码填身份证号码。材料齐全的，省通信管理局应当在二十个工作日内予以备案。</td><td>规章第十二条把「自网络正式联通之日起三十日内备案」写给互联单位、接入单位、使用国际联网的法人和其他组织。个人是否属于这一条的义务主体，条文本身没有把自然人列进去。全国互联网安全管理服务平台提供在线办理。阿里云帮助中心写：已完成 ICP 备案的网站必须办公安联网备案。两套说法都保留，以你接入地公安机关和平台当前页面为准。</td><td>不收费的信息公开，对应规章里的非经营性信息服务，走备案，不走经营许可。若实际内容变成有偿提供信息，就不再落在这一行。<div class="checked">部分核实</div></td></tr><tr><th scope="row">个人，自有网站，域名解析到中国内地，向用户收费</th><td>若活动被认定为非经营性，备案仍然要做，而且《互联网信息服务管理办法》写明：非经营性互联网信息服务提供者不得从事有偿服务。所以「先办一个个人备案，再在同一站点收费」不能从条文里直接读成被允许。</td><td>与上一行相同：三十日备案的规章条文写的是法人和其他组织；云厂商帮助要求办。未把个人写成已经核实的法定义务。</td><td>有偿提供信息或网页制作等服务，被定义为经营性互联网信息服务，国家对经营性实行许可。未取得许可不得从事，条文并写有罚款和关闭网站。增值电信业务经营许可的申请条件写明经营者为依法设立的公司；省内注册资本最低限额 100 万元，全国或跨省 1000 万元。个人不是公司，对不上这一条。湖北省通信管理局 2025 年问答里，有几类「无需取得增值电信业务经营许可证」的情形，主语写的是企业（自营销售自身商品或服务、自行发布信息、只依托微信或支付宝等平台且没有其他独立运营平台）。该问答没有把个人写进这些例外。你的站点算不算经营性信息服务、算不算这些例外，本手册不替你下结论。<div class="checked">部分核实</div></td></tr><tr><th scope="row">个人，自有网站，域名解析到境外服务器，不收费</th><td>阿里云帮助中心写：域名解析指向中国内地服务器并开通 Web 服务时需 ICP 备案；指向境外服务器（举例包括中国香港）则其帮助页写无需 ICP 备案。工信部《非经营性互联网信息服务备案管理办法》把适用范围写成「在中华人民共和国境内提供」，备案表要填服务器放置地和接入服务提供者。本次没有在规章正文里找到「解析到国外就不能备案」这句原话。实务上，境内接入商只代为备案解析到其内地接入的域名，所以解析在国外时通常办不成 ICP 备案。</td><td>阿里云帮助同时写：解析到非中国内地服务器、但向中国内地提供服务的，需在开通之日起三十日内到全国互联网安全管理服务平台做公安联网备案。这是接入服务商的帮助页，不是公安部令原文。公安部令第十二条的义务主体仍是法人和其他组织。</td><td>服务器放在境外，不自动等于所有许可义务消失。本次没有核对到一份写明「境外服务器因此不需要任何许可」的工信部条文。若你面向境内用户有偿提供信息服务，仍要单独看经营许可那一列，不要用机房位置代替判断。<div class="checked">部分核实</div></td></tr><tr><th scope="row">个人，自有网站，域名解析到境外，向用户收费</th><td>与「解析到境外、不收费」一行的 ICP 栏相同：接入商帮助写通常不做 ICP 备案，同时也就无法把这个域名备到境内接入上。</td><td>与上一行相同，阿里云帮助仍要求面向内地提供服务时办公安联网备案。</td><td>收费会同时碰到两件不同的事：一是信息服务属不属于经营性、要不要许可证；二是收款渠道接不接得下个人主体。许可证见上一张「内地收费」行，不要把「不用 ICP 备案」理解成「可以随便收费」。收款见对照表。税务见常见问题，本表不判断你要交哪种税。<div class="checked">部分核实</div></td></tr><tr><th scope="row">个人主体的微信小程序，不论服务器是不是你自己的</th><td>要按微信的小程序备案办。微信开放文档引用《反电信网络诈骗法》第二十三条：设立移动互联网应用程序应当按照国家有关规定向电信主管部门办理许可或者备案手续。指引写明个人主体有单独的填写路径，材料包括主办单位证件、主体负责人证件、小程序负责人证件等。平台初审写的是 1 到 2 个工作日；短信核验走工信部备案系统（beian.miit.gov.cn，号码 12381，24 小时内）；各省通信管理局审核写的是 1 到 20 个工作日。备案号在小程序发布后展示在「更多资料」，文档写无需开发者自行悬挂。</td><td>小程序 ICP 备案不是公安备案。公安联网备案是否还要另做，微信这份备案指引没有写成步骤。平台入口仍是 beian.mps.gov.cn。未核实微信是否代个人小程序完成公安备案。</td><td>只把小程序放在微信里、没有另一套独立运营平台时，湖北省通信管理局问答的例外主语是企业。个人小程序能不能援引，问答没有写。小程序里卖虚拟商品，还要看微信个人虚拟支付的类目和资质限制：文档写明不支持需办理电信业务相关资质的服务，举例有电子邮件、信息发布平台、信息搜索查询等。<div class="checked">部分核实</div></td></tr><tr><th scope="row">个体工商户或公司，自有网站在中国内地，收费，销售自己的商品或服务，没有别人入驻</th><td>非经营性备案的登记表允许组织开办，证件填市场监督管理部门核发的执照号码。收费之后是否仍只能备案、不能停留在非经营性，见《互联网信息服务管理办法》对经营性的定义。个体户不是下面许可条件里的「公司」。</td><td>公司属于规章第十二条里的组织，应当自网络正式联通之日起三十日内办理公安备案。个体工商户算不算该条里的「其他组织」，本次没有核对到一份把个体户点名写清的公安部条文，标为未核实。</td><td>湖北省通信管理局问答写：企业利用自身网站、App，以自营方式直接销售自身或其他企业的商品或服务，且没有其他单位或个人入驻销售的，不属于增值电信业务，无需取得《增值电信业务经营许可证》。企业自行发布信息、并非给别人提供信息发布平台的，同样写入无需许可。一旦变成别人以自身名义入驻，就不再是这条问答里的情形。许可本身只发给依法设立的公司。<div class="checked">部分核实</div></td></tr><tr><th scope="row">公司做平台，让其他单位或个人入驻并销售，或为他人提供信息发布</th><td>网站在内地对外提供服务的，备案或许可至少要走一条，不能两头都空着。具体办备案还是办许可，取决于是不是经营性互联网信息服务。</td><td>公司适用三十日内公安联网备案的规章条文。</td><td>上面那份省通信管理局问答把「无需许可」限制在没有他人入驻的自营，以及不是替他人提供信息发布平台。入驻型和信息发布平台不要用那两条来认为自己不用许可。申请增值电信业务的办理时限，政务服务平台摘录的《电信业务经营许可管理办法》写的是自收到申请之日起 60 日内审查完毕。<div class="checked">部分核实</div></td></tr><tr><th scope="row">没有自有网站，只在爱发电、面包多等已备案的平台上发布并收费</th><td>爱发电帮助页公布其网站备案号为琼 ICP 备 18001024 号-1。你没有把自己的域名解析到服务器上时，通常不是你去给「自己的网站」做 ICP 备案。这不等于平台上的一切内容都不再受内容监管。面包多帮助页本次没有核对到它的备案号，备案号标为未核实。</td><td>没有你自己的联网站点时，是否还要为「平台上的主页」单独做公安备案，本次未在公安部页面核对到针对创作者平台主页的专门规定，标为未核实。</td><td>你是平台上的创作者，不是自己在经营一家支付机构或一家电信企业。是否因此完全不涉及增值电信许可，取决于你有没有另外运营独立平台。不要把「我用了爱发电」理解成所有许可都自动消失。<div class="checked">部分核实</div></td></tr></tbody>
+          </table>
+        </div>
+        <h3>备案部分用到的页面</h3>
+        <ul class="sources"><li><a href="https://www.miit.gov.cn/gyhxxhb/jgsj/cyzcyfgs/bmgz/xxtxl/art/2024/art_84a0cfa0ebd049bbbe751dca9a008e56.html">非经营性互联网信息服务备案管理办法（工信部令第 33 号，2024 年修订后公布）</a><span class="checked">核对 2026-12-17</span></li>
+<li><a href="https://www.gov.cn/gongbao/content/2000/content_60531.htm">互联网信息服务管理办法（国务院令第 292 号，中国政府网公报）</a><span class="checked">核对 2026-12-17</span></li>
+<li><a href="https://www.gov.cn/gongbao/content/2011/content_1860856.htm">计算机信息网络国际联网安全保护管理办法（公安部令第 33 号，2011 年修订文本）</a><span class="checked">核对 2026-12-17</span></li>
+<li><a href="https://beian.mps.gov.cn/">全国互联网安全管理服务平台</a><span class="checked">核对 2026-12-17</span></li>
+<li><a href="https://ythzxfw.miit.gov.cn/bssx/alx/dxhhlw/art/2025/art_5898effe0ba947d0bbfeff111b09f7fe.html">工业和信息化部政务服务平台：电信业务经营许可</a><span class="checked">核对 2026-12-17</span></li>
+<li><a href="https://hubca.miit.gov.cn/zwgk/dxhhlwgl/art/2025/art_46268c23ed4f4a5191d9fc2f79dcf231.html">湖北省通信管理局：增值电信业务经营许可证业务办理常见问题解答</a><span class="checked">核对 2026-12-17</span></li>
+<li><a href="https://developers.weixin.qq.com/miniprogram/product/record/record_guidelines.html">微信开放文档：小程序备案操作指引</a><span class="checked">核对 2026-12-17</span></li>
+<li><a href="https://help.aliyun.com/zh/icp-filing/basic-icp-service/product-overview/faq-about-icp-filing-applications-in-different-scenarios">阿里云帮助中心：不同场景下 ICP 备案的常见问题</a><span class="checked">核对 2026-12-17</span></li>
+<li><a href="https://help.aliyun.com/zh/icp-filing/not-for-the-record-dns-can-access-to-different-areas">阿里云帮助中心：未备案域名解析至不同地区服务器的访问规则</a><span class="checked">核对 2026-12-17</span></li>
+<li><a href="https://help.aliyun.com/zh/icp-filing/basic-icp-service/the-public-security-network-for-record-and-cancellation">阿里云帮助中心：公安联网备案及注销介绍</a><span class="checked">核对 2026-12-17</span></li>
+<li><a href="https://beian.miit.gov.cn/">工业和信息化部 ICP/IP 地址/域名信息备案管理系统</a><span class="checked">核对 2026-12-17</span></li></ul>
+      </div>
+    </section>
+    <section id="payments">
+      <div class="wrap">
+        <h2>收款方式</h2>
+        <div class="prose"><p>费率以所列官方页面的原文为准。页面写「以签约核准为准」或两份官方页面不一致时，不把其中一个数字收成唯一答案。主体资格对不上的，不要改用虚假主体去注册。</p></div>
+        <div class="filters" role="toolbar" aria-label="筛选收款方式">
+          <button type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button type="button" data-filter="cn" aria-pressed="false">国内</button>
+          <button type="button" data-filter="overseas" aria-pressed="false">海外</button>
+          <button type="button" data-filter="individual" aria-pressed="false">个人可看</button>
+          <button type="button" data-filter="licensed" aria-pressed="false">个体户或公司</button>
+          <input class="search" id="pay-search" type="search" placeholder="搜索名称" aria-label="搜索收款方式">
+        </div>
+        <p class="count" id="pay-count"></p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">方式</th><th scope="col">主体</th><th scope="col">费率</th>
+                <th scope="col">限额</th><th scope="col">提现</th><th scope="col">核实</th>
+              </tr>
+            </thead>
+            <tbody id="pay-table"><tr><th scope="row"><a href="#pay-wechat-virtual-individual">微信小程序虚拟支付（个人主体）</a></th><td>小程序主体为个人，开发者持有居民身份证。服务类目须含「工具」。须已完成小程序认证和备案。</td><td>个人文档：Android 等终端 1%（腾讯技术服务费），iOS 12%（Apple 佣金）。技术服务费总览对「工具、社交、深度合成、文娱（非微短剧、互动微短剧、网络小说）及其他类目」另写：…</td><td>个人主体小程序月支付限额 10 万元。不支持需办理电信业务相关资质的服务，举例包括电子邮件、语音信箱、储存转发、信息发布平台、信息搜索查询。iOS 端需微信客…</td><td>Android 等结算周期 T+3；iOS 约 45 到 60 天。资金到账后在小程序 MP 后台「虚拟支付」查看余额和账单并发起提现。提现是否另收费，两份文…</td><td>已核实</td></tr><tr><th scope="row"><a href="#pay-wechat-merchant">微信支付商户（个体户 / 企业）</a></th><td>入驻结算规则表按主体分开。个体户、企业都可以出现在表里，但行业不同、规则 ID 不同。没有营业执照的个人不在本行，见下一行「小微」。</td><td>腾讯客服写明：公示供参考，不具有合同法律效力，具体费率以微信支付商户平台核准记录为准。和软件、互联网工具更相关的一行是：个体户结算规则 ID 746、企业结算规则 ID 711，行业名称「门…</td><td>商家收款限额说明写：普通商户（企业 / 个体户 / 事业单位 / 其他组织）每日收款营业额没有上限，但买家向商户付款有行业限额。其中虚拟行业里的互联网服务、游…</td><td>上述规则的入账周期写的是 T+1。结算规则说明里对 T+1（新资金流）的解释是：交易当天实时结算至商户平台的基本账户。手续费按单笔四舍五入到分，不满 1 分不…</td><td>已核实</td></tr><tr><th scope="row"><a href="#pay-wechat-micro">微信支付小微商户</a></th><td>服务商 FAQ 的定义：依据法律法规免于办理工商注册登记、无营业执照的实体特约商户。材料是身份证、结算银行卡和辅助证明。须由服务商进件，商家用…</td><td>同一份服务商 FAQ 写：小微商户有十一档费率供服务商选择，从 0.38% 到 0.6%。入驻结算规则表里小微规则 ID 703 写的是费率 0.6%、入账周期 T+1。两处都是腾讯页面，实…</td><td>商家收款限额说明：普通商户里的小微类型，日收款额度在 1 万到 30 万之间，以页面显示为准；信用卡日收款限额 1000 元，月收款限额 1 万元。平台收付通…</td><td>入账周期在规则表写 T+1。小微商户 FAQ 写：不能登录电脑版商户平台，用进件时签约的微信号打开「微信支付商家助手」小程序查询。提现手续费未在本次打开的页面…</td><td>部分核实</td></tr><tr><th scope="row"><a href="#pay-alipay-open">支付宝（手机网站支付等开放平台产品）</a></th><td>手机网站支付产品介绍（已打开）：支持企业账号、个人账号和个体工商户。网站须能访问、有明确经营内容和商品信息，须通过 ICP 备案，备案主体须与…</td><td>蚂蚁集团帮助中心《支付宝行业标准费率信息》（本次已打开全文）：软件开发服务、其他在线应用或综合类服务落在「网络通讯」，标准费率 1%；游戏、网络社交、网络图书 / 视频 / 音乐等为 1%；…</td><td>个人账号在手机网站支付上的具体收款上限，产品页没有给出金额，标为未核实。产品页写：网站未上线或资料不完整会影响收款额度和使用期限。新签约该产品未满 90 日，…</td><td>产品页：默认实时到账签约账号的支付宝余额，受上一句 90 日 / 30 日规则约束。从支付宝余额再提到银行卡的费用，该页没有写，标为未核实。</td><td>部分核实</td></tr><tr><th scope="row"><a href="#pay-afdian">爱发电</a></th><td>创作者帮助页没有要求营业执照。开通方式是成为创作者。被搜索到和出现在发现页，需要平台做的「认证」（在其他社交平台放出主页链接后私信）。这是平台…</td><td>帮助页原文：收取赞助金额的 6%，创作者获得 94%。其中 1% 为支付宝、微信等支付方式的手续费，5% 为平台服务费。</td><td>帮助页没有写单笔或单月收款上限，标为未核实。赞助按创作者设置的月份方案，不是平台自动每月扣款。帮助页解释自动扣款权限他们没有申请到。</td><td>每个自然月获得的赞助里，当月部分于下个月 1 日白天一次性进入爱发电余额，之后可随时提现。提到银行卡或哪种账户、以及提现手续费，该页没有写，标为未核实。</td><td>已核实</td></tr><tr><th scope="row"><a href="#pay-mianbaoduo">面包多</a></th><td>帮助页把创作者提现写成提到支付宝或银行卡，闪电结算要提交身份证和银行卡。没有在该页看到「必须有营业执照」。企业付款被写成超额或付到企业账号时再…</td><td>同一页同时出现三种说法，不能收成一个现行费率。普通模式正文：平台 5%，支付渠道 1%，提现时扣除。页首公告：自 2022-09-01 起将部分交易服务费提高到 13%，其中 7% 用于资金…</td><td>普通模式：每 24 小时只能提现一次，每次最高 5000 元；超过 10 万元或要付到企业账号需联系开通企业付款。闪电结算：每日最高收款限额 10 万元。</td><td>普通模式：订单先入待结算，7 天后进入可提现余额，提到支付宝，到账一般不超过 10 秒、最长不超过 24 小时。闪电结算：微信支付进入银行托管户并于次日自动转…</td><td>部分核实</td></tr><tr><th scope="row"><a href="#pay-stripe">Stripe</a></th><td>全球可用地区页写：Stripe 目前支持下列国家或地区。名单里有香港，没有中国大陆。因此中国大陆的个人或公司不能按该页在当地开立用于收款的 S…</td><td>2026-12-17 打开的定价页写：国内卡每笔成功交易 2.9% + 0.30 美元。同一页写费用因支付方式而异。本地支付方式页写：国际卡加收 1.5%，需要货币转换时加收 1%。定价页正…</td><td>定价页没有给出中国大陆个人的收款限额，因为大陆不在支持名单。单笔限额标为未核实。</td><td>支持地区的提现规则本次没有按每一个国家打开，标为未核实。不要根据博客补一个到账天数。</td><td>已核实</td></tr><tr><th scope="row"><a href="#pay-paddle">Paddle</a></th><td>Paddle 以 Merchant of Record 身份销售。定价页和主服务协议没有在本次打开的正文里列出「中国大陆个人可以注册」或「不可…</td><td>定价页：Checkout 每笔 5% + 50 美分，无月费。主服务协议（最后更新 2026-12-03）写 Paddle Checkout 为建议零售价的 5% 加 0.50 美元；银行转…</td><td>定价页没有写单笔上限。协议写：当月累计供应商应得超过 100 美元、100 欧元或 100 英镑（或另行约定的更高金额）时，于次月 15 日或之前支付。低于该…</td><td>帮助中心写：Paddle 不在已扣过的费用之外再加一笔提现费；当地网络（例如美国 ACH、欧元区 SEPA、英国英镑）通常不另收。付款币种和银行所在国不一致、…</td><td>部分核实</td></tr><tr><th scope="row"><a href="#pay-lemonsqueezy">Lemon Squeezy</a></th><td>定价页和费用页页脚为 ©2026 Sold through Link, LLC f/k/a Lemon Squeezy LLC。产品名仍使用 …</td><td>定价页：每笔 5% + 50 美分，无月费，并写有些付款可能另有费用。费用文档：在平台费之外，美国以外的交易加 1.5%，PayPal 付款加 1.5%，订阅付款加 0.5%。文档举例：法国…</td><td>费用页没有写单笔上限，标为未核实。</td><td>经 Stripe 提现：美国银行账户免费，美国以外的银行账户每笔提现 1%。经 PayPal：美国账户每笔 0.50 美元，美国以外 3% 且单笔上限 30 …</td><td>部分核实</td></tr><tr><th scope="row"><a href="#pay-gumroad">Gumroad</a></th><td>定价页写如何向创作者付款（直接存款或 PayPal）因国家而异，没有在本次打开的正文里列出中国大陆。能否向大陆个人付款，标为未核实。</td><td>两份官方页面不一致，都保留。定价页：通过你的主页或直链，每笔 10% + 0.50 美元；买家从 Discover 市场找到你时每笔 30%。帮助中心：网站销售收 10% + 0.50 美元…</td><td>两页都没有写单笔上限，标为未核实。</td><td>定价页只写付款方式因国家而异。到账周期和大陆银行卡是否可用，标为未核实。</td><td>部分核实</td></tr><tr><th scope="row"><a href="#pay-paypal">PayPal（中国大陆跨境账户费率页）</a></th><td>费率页写明适用于依据 PayPal 中国跨境支付服务用户协议以及 PayPal 全球服务条款、在贝宝支付开立的账户，相关市场包括中国大陆。同一…</td><td>商业交易的国际交易收款：中国大陆收款人 4.40% + 固定费用。收到美元时固定费用 0.30 美元，收到欧元 0.35 欧元，收到英镑 0.20 英镑。页面最后更新写的是 2025-06-…</td><td>费率页没有写收款总额上限。它写：若投诉、撤销、退单过多，PayPal 可提前 30 天通知，把费率的百分比部分上调，最高每笔加 5.00%。未使用其要求的付款…</td><td>从企业账户提现到中国大陆银行：电汇每笔 35.00 美元。提现到美国银行账户也是每笔 35.00 美元。其他情况下的货币兑换费率为 2.5%；发送付款或接收退…</td><td>部分核实</td></tr></tbody>
+          </table>
+        </div>
+        <div class="cards" id="pay-cards"><article class="card" id="pay-wechat-virtual-individual" data-region="cn" data-entities="individual" data-name="微信小程序虚拟支付（个人主体）"><header><h3>微信小程序虚拟支付（个人主体）</h3><span class="badge verified">已核实</span></header><dl><dt>主体要求</dt><dd>小程序主体为个人，开发者持有居民身份证。服务类目须含「工具」。须已完成小程序认证和备案。</dd>
+<dt>费率</dt><dd>个人文档：Android 等终端 1%（腾讯技术服务费），iOS 12%（Apple 佣金）。技术服务费总览对「工具、社交、深度合成、文娱（非微短剧、互动微短剧、网络小说）及其他类目」另写：Android / 鸿蒙 / Windows 主动支付的标准费率 10%、当前生效费率 1%；会员订阅（自动续费）当前为首笔 1%，第二笔起 10%。iOS 标准费率 17%（含 12% Apple 佣金），当前生效 12%，并注明 12% 全部为 Apple 佣金。当前生效费率是优惠口径，不是永久标准。</dd>
+<dt>限额</dt><dd>个人主体小程序月支付限额 10 万元。不支持需办理电信业务相关资质的服务，举例包括电子邮件、语音信箱、储存转发、信息发布平台、信息搜索查询。iOS 端需微信客户端 8.0.68 及以上。</dd>
+<dt>提现</dt><dd>Android 等结算周期 T+3；iOS 约 45 到 60 天。资金到账后在小程序 MP 后台「虚拟支付」查看余额和账单并发起提现。提现是否另收费，两份文档都没有写，标为未核实。次月 5 号后可申请上个月腾讯技术服务费发票。支付时间 180 天以内的退款，平台退还手续费；超过 180 天不退还。iOS 退款不能由开发者主动发起。</dd>
+<dt>门槛</dt><dd>文档给出开通步骤，并写审核一般为 5 分钟内。这是文档措辞，不是对你的承诺。person.html 正文用的是「将向个人主体开放」，同时给出了可执行的开通步骤；该页没有写「自 2026 年 9 月 1 日起」。云开发相关指引的编辑日期是 2026-09-04。是否对你的小程序已开放，以 MP 后台能否开通为准。</dd>
+<dt>冻结与风控</dt><dd>类目、月限额和「当前生效费率」都会改。标准费率页把工具类主动支付的标准费率写成 10%。账号和提现账户使用本人资料。文档没有公布冻结比例，不在这里补一个百分比。</dd>
+<dt>适合什么情况</dt><dd>适合已经有个人主体小程序、类目包含工具、在小程序内销售虚拟商品或付费功能，并且能接受月支付 10 万元上限的开发者。不适合需要信息发布平台、搜索、邮箱等电信资质类服务，也不适合拿来收小程序以外的网站款项。</dd></dl><h4>官方页面</h4><ul class="sources"><li><a href="https://developers.weixin.qq.com/miniprogram/dev/platform-capabilities/business-capabilities/virtual-payment/person.html">虚拟支付：个人</a><span class="checked">核对 2026-12-17</span><span class="source-note">页面标注最后一次编辑于 2026-11-03</span></li>
+<li><a href="https://developers.weixin.qq.com/miniprogram/dev/platform-capabilities/business-capabilities/virtual-payment/devplan.html">虚拟支付技术服务费</a><span class="checked">核对 2026-12-17</span><span class="source-note">页面标注最后一次编辑于 2026-10-29</span></li></ul><span class="filter-meta" hidden>individual</span></article><article class="card" id="pay-wechat-merchant" data-region="cn" data-entities="licensed" data-name="微信支付商户（个体户 / 企业）"><header><h3>微信支付商户（个体户 / 企业）</h3><span class="badge verified">已核实</span></header><dl><dt>主体要求</dt><dd>入驻结算规则表按主体分开。个体户、企业都可以出现在表里，但行业不同、规则 ID 不同。没有营业执照的个人不在本行，见下一行「小微」。</dd>
+<dt>费率</dt><dd>腾讯客服写明：公示供参考，不具有合同法律效力，具体费率以微信支付商户平台核准记录为准。和软件、互联网工具更相关的一行是：个体户结算规则 ID 746、企业结算规则 ID 711，行业名称「门户论坛 / 网络广告及推广 / 软件开发 / 其他互联网服务」，费率 1%，入账周期 T+1，并带「虚拟限额」，特殊资质栏为无需特殊资质。餐饮、零售等很多线下行业是另一套规则，常见公示为 0.6%、T+1（例如个体户规则 ID 719、企业规则 ID 716）。不要把 0.6% 套到软件开发这一行业上。</dd>
+<dt>限额</dt><dd>商家收款限额说明写：普通商户（企业 / 个体户 / 事业单位 / 其他组织）每日收款营业额没有上限，但买家向商户付款有行业限额。其中虚拟行业里的互联网服务、游戏、电信运营商 / 宽带收费、虚拟充值：同一个微信用所有支付方式向单个商户付款，单笔限额 5 万元，单日限额 50 万元。该限额页没有标注更新日期。规则表里的「虚拟限额」四个字没有在同一页展开成金额，金额以上面这份限额说明为准，并可能调整。</dd>
+<dt>提现</dt><dd>上述规则的入账周期写的是 T+1。结算规则说明里对 T+1（新资金流）的解释是：交易当天实时结算至商户平台的基本账户。手续费按单笔四舍五入到分，不满 1 分不收。提现到银行卡是否另收费，本次打开的费率页没有写，标为未核实。</dd>
+<dt>门槛</dt><dd>需要按主体准备执照和结算账户，并选择与真实经营一致的行业。软件开发这一行公示为无需特殊资质，不代表网站本身因此不用备案或不用考虑经营许可。</dd>
+<dt>冻结与风控</dt><dd>行业选错会被要求补资质或按别的规则结算。页面明确写核准记录优先于公示表。冻结比例未在该页公布。</dd>
+<dt>适合什么情况</dt><dd>适合已经登记为个体工商户或公司、销售软件或互联网服务，并能接受公示费率 1% 和虚拟行业付款限额的主体。不适合没有执照的个人。</dd></dl><h4>官方页面</h4><ul class="sources"><li><a href="https://kf.qq.com/faq/220228IJb2UV220228uEjU3Q.html">入驻结算规则、行业属性及特殊资质</a><span class="checked">核对 2026-12-17</span></li>
+<li><a href="https://kf.qq.com/touch/sappfaq/200511aQVrey200511Z3ymmy.html">商家收款限额规则介绍</a><span class="checked">核对 2026-12-17</span></li>
+<li><a href="https://kf.qq.com/faq/140225MveaUz1504092YFjeM.html">结算规则、费率、周期说明</a><span class="checked">核对 2026-12-17</span></li></ul><span class="filter-meta" hidden>licensed</span></article><article class="card" id="pay-wechat-micro" data-region="cn" data-entities="individual" data-name="微信支付小微商户"><header><h3>微信支付小微商户</h3><span class="badge partial">部分核实</span></header><dl><dt>主体要求</dt><dd>服务商 FAQ 的定义：依据法律法规免于办理工商注册登记、无营业执照的实体特约商户。材料是身份证、结算银行卡和辅助证明。须由服务商进件，商家用本人实名微信扫码签约。不是个人在商户平台自己点开就能完成。</dd>
+<dt>费率</dt><dd>同一份服务商 FAQ 写：小微商户有十一档费率供服务商选择，从 0.38% 到 0.6%。入驻结算规则表里小微规则 ID 703 写的是费率 0.6%、入账周期 T+1。两处都是腾讯页面，实际以签约选择为准，不能说成固定 0.6%。</dd>
+<dt>限额</dt><dd>商家收款限额说明：普通商户里的小微类型，日收款额度在 1 万到 30 万之间，以页面显示为准；信用卡日收款限额 1000 元，月收款限额 1 万元。平台收付通文档对「小微」又写：正常日收款额度 10 万，交易良好可到 20 万至 30 万，交易异常可降到 5 万以下；信用卡单日不超过 1000 元、单月不超过 1 万元。两套数字都保留。</dd>
+<dt>提现</dt><dd>入账周期在规则表写 T+1。小微商户 FAQ 写：不能登录电脑版商户平台，用进件时签约的微信号打开「微信支付商家助手」小程序查询。提现手续费未在本次打开的页面写明，标为未核实。</dd>
+<dt>门槛</dt><dd>合作伙伴文档「开发接入准备（小微商户进件）」更新时间 2026-05-19，页首写：本功能目前处于灰度测试阶段、暂未开放使用，待全量开放后公告。因此不能把小微进件当成 2026 年 12 月已对所有服务商开放的入口。服务商 FAQ 仍留在商户平台上，和这份「暂未开放」并存。</dd>
+<dt>冻结与风控</dt><dd>FAQ 写小微不支持 App 支付和 H5 支付，只支持付款码、JSAPI、小程序支付、Native 支付。定义强调「实体」特约商户，同时接口枚举里有「线上商品 / 服务交易」。纯线上个人工具能否过审，页面没有承诺，标为未核实。信用卡额度和日额度都可能成为限制。</dd>
+<dt>适合什么情况</dt><dd>只适合无执照、有真实小微经营场景、并且找得到仍能进件的服务商的情况。不适合作为个人网站 H5 收款的默认方案，也不适合在文档仍写「暂未开放」时假设自己一定能开通。</dd></dl><h4>官方页面</h4><ul class="sources"><li><a href="https://pay.weixin.qq.com/index.php/core/affiliate/micro_fqa">微信支付商户平台：小微商户 FAQ</a><span class="checked">核对 2026-12-17</span></li>
+<li><a href="https://pay.weixin.qq.com/doc/v3/partner/4012165177">小微商户进件 · 开发接入准备</a><span class="checked">核对 2026-12-17</span><span class="source-note">页面更新时间 2026-05-19，写明灰度、暂未开放</span></li>
+<li><a href="https://kf.qq.com/touch/sappfaq/200511aQVrey200511Z3ymmy.html">商家收款限额规则介绍</a><span class="checked">核对 2026-12-17</span></li>
+<li><a href="https://pay.weixin.qq.com/doc/v3/partner/4012086921">平台收付通 · 开发接入准备（其中一节写小微日额度）</a><span class="checked">核对 2026-12-17</span></li></ul><span class="filter-meta" hidden>individual</span></article><article class="card" id="pay-alipay-open" data-region="cn" data-entities="individual,licensed" data-name="支付宝（手机网站支付等开放平台产品）"><header><h3>支付宝（手机网站支付等开放平台产品）</h3><span class="badge partial">部分核实</span></header><dl><dt>主体要求</dt><dd>手机网站支付产品介绍（已打开）：支持企业账号、个人账号和个体工商户。网站须能访问、有明确经营内容和商品信息，须通过 ICP 备案，备案主体须与支付宝账号主体一致，不一致要授权函。个人账号可提供营业执照以获取更高额度。具体更高额度是多少，该页没有金额，标为未核实。开放平台文档汇编里，「订单码支付」摘要另写个人账号必须提供营业执照，材料不合格时单笔不超过 2000 元、单日不超过 20000 元。那是另一个产品，不要套到手机网站支付上。当面付摘要写须有线下实体门店，个人账号须另提供营业执照，不适合没有门店的纯线上工具。</dd>
+<dt>费率</dt><dd>蚂蚁集团帮助中心《支付宝行业标准费率信息》（本次已打开全文）：软件开发服务、其他在线应用或综合类服务落在「网络通讯」，标准费率 1%；游戏、网络社交、网络图书 / 视频 / 音乐等为 1%；零售批发、商业生活服务等为 0.6%。页面写明仅供参考，以签约约定为准。手机网站支付产品页写：非特殊行业 0.6%，特殊行业 1.0%，特殊行业包含休闲游戏、网络游戏点卡、游戏渠道代理、游戏系统商、网游周边服务、交易平台、网游运营商（含网页游戏）等。该名单没有点名「软件开发」。服务费按单笔四舍五入到分，举例 1618 元按 0.6% 实收服务费 9.71 元。退款周期默认 12 个月，退款时服务费不退。和行业标准费率页放在一起读，软件类目不要只记 0.6%。</dd>
+<dt>限额</dt><dd>个人账号在手机网站支付上的具体收款上限，产品页没有给出金额，标为未核实。产品页写：网站未上线或资料不完整会影响收款额度和使用期限。新签约该产品未满 90 日，或连续交易未满 30 日的，资金次日结算，当日款在对账中心「不可用余额」。</dd>
+<dt>提现</dt><dd>产品页：默认实时到账签约账号的支付宝余额，受上一句 90 日 / 30 日规则约束。从支付宝余额再提到银行卡的费用，该页没有写，标为未核实。</dd>
+<dt>门槛</dt><dd>先有支付宝账号、一个已备案且主体一致的网站，再签约产品并做技术集成。产品页写签约完成后需要技术集成才能使用。没有 ICP 备案的境内网站，对不上该页的准入条件。个人主体可以申请，页面没有承诺一定通过。</dd>
+<dt>冻结与风控</dt><dd>行业费率页把软件开发放在 1%。签约时展示的费率优先。账户限制、额度和结算延迟以签约页面为准。帮助中心没有给出冻结概率。</dd>
+<dt>适合什么情况</dt><dd>适合有已备案网站、主体能和支付宝账号对齐，向国内用户收网站或 App 款项的个人、个体户或公司。软件类目请按 1% 的行业标准费率页做预算，同时看签约页。不适合用当面付去收一个没有门店的线上工具。</dd></dl><h4>官方页面</h4><ul class="sources"><li><a href="https://cshall.alipay.com/enterprise/knowledgeDetail.htm?knowledgeId=201606132425">支付宝行业标准费率信息</a><span class="checked">核对 2026-12-17</span></li>
+<li><a href="https://opendocs.alipay.com/open/00f7nf.md">手机网站支付产品介绍</a><span class="checked">核对 2026-12-17</span><span class="source-note">已打开该页。行业标准费率页把软件开发放在 1%，本页的特殊行业名单没有点名软件开发。个人更高额度的具体金额，本页没有写。</span></li>
+<li><a href="https://opendocs.alipay.com/open/llms-full.txt">支付宝开放平台文档汇编（订单码支付、当面付摘要）</a><span class="checked">核对 2026-12-17</span><span class="source-note">订单码支付与当面付的主体条件来自这份汇编中的产品摘要，摘要写明不是全文。不要把其中的额度套到手机网站支付。</span></li></ul><span class="filter-meta" hidden>individual licensed</span></article><article class="card" id="pay-afdian" data-region="cn" data-entities="individual" data-name="爱发电"><header><h3>爱发电</h3><span class="badge verified">已核实</span></header><dl><dt>主体要求</dt><dd>创作者帮助页没有要求营业执照。开通方式是成为创作者。被搜索到和出现在发现页，需要平台做的「认证」（在其他社交平台放出主页链接后私信）。这是平台认证，不是工信部备案。</dd>
+<dt>费率</dt><dd>帮助页原文：收取赞助金额的 6%，创作者获得 94%。其中 1% 为支付宝、微信等支付方式的手续费，5% 为平台服务费。</dd>
+<dt>限额</dt><dd>帮助页没有写单笔或单月收款上限，标为未核实。赞助按创作者设置的月份方案，不是平台自动每月扣款。帮助页解释自动扣款权限他们没有申请到。</dd>
+<dt>提现</dt><dd>每个自然月获得的赞助里，当月部分于下个月 1 日白天一次性进入爱发电余额，之后可随时提现。提到银行卡或哪种账户、以及提现手续费，该页没有写，标为未核实。</dd>
+<dt>门槛</dt><dd>成为创作者即可发布。帮助页写认证审核一般在 24 小时内，由管理员私信通知。页面写帮助最后更新于约 3 个月前，没有给出日历日期。</dd>
+<dt>冻结与风控</dt><dd>用户一次付多个月时，平台按月把钱记入作者，不是一次结清，帮助页称这是为了防止作者中断创作。冻结比例和跑路概率，页面没有给出可核对的数字，不引用页面上的自我陈述当事实。网站备案号页面写的是琼 ICP 备 18001024 号-1。</dd>
+<dt>适合什么情况</dt><dd>适合没有执照、向国内读者收创作赞助或会员内容的人。不适合需要在自己域名里完成支付、或需要自动连续扣款的工具。</dd></dl><h4>官方页面</h4><ul class="sources"><li><a href="https://guide.afdian.com/faq/faq-for-creators">爱发电创作者常见问题</a><span class="checked">核对 2026-12-17</span></li></ul><span class="filter-meta" hidden>individual</span></article><article class="card" id="pay-mianbaoduo" data-region="cn" data-entities="individual" data-name="面包多"><header><h3>面包多</h3><span class="badge partial">部分核实</span></header><dl><dt>主体要求</dt><dd>帮助页把创作者提现写成提到支付宝或银行卡，闪电结算要提交身份证和银行卡。没有在该页看到「必须有营业执照」。企业付款被写成超额或付到企业账号时再联系开通。</dd>
+<dt>费率</dt><dd>同一页同时出现三种说法，不能收成一个现行费率。普通模式正文：平台 5%，支付渠道 1%，提现时扣除。页首公告：自 2022-09-01 起将部分交易服务费提高到 13%，其中 7% 用于资金税务规范，不是所有账号，开通闪电结算的不受影响，并估计最终约 20% 的账户使用新标准。后文又写不早于 2022-10-01 将服务费提高到 12%，届时总扣费 13%。闪电结算：5.7%，结算到银行卡或支付宝时扣除。高投诉或违规时可能再加 15% 到 25%。页面没有「最后更新」日期。</dd>
+<dt>限额</dt><dd>普通模式：每 24 小时只能提现一次，每次最高 5000 元；超过 10 万元或要付到企业账号需联系开通企业付款。闪电结算：每日最高收款限额 10 万元。</dd>
+<dt>提现</dt><dd>普通模式：订单先入待结算，7 天后进入可提现余额，提到支付宝，到账一般不超过 10 秒、最长不超过 24 小时。闪电结算：微信支付进入银行托管户并于次日自动转入银行卡；支付宝实时进入创作者支付宝余额。页面写提现收入需创作者自行缴纳所得税，平台不代缴。</dd>
+<dt>门槛</dt><dd>帮助页没有写粉丝数量门槛。闪电结算需要身份证和银行卡。页面建议开通闪电结算，这是平台自己的建议，不是本手册的推荐排序。</dd>
+<dt>冻结与风控</dt><dd>费率页自相矛盾，用之前必须重新打开该页。高费率模式和封禁、冻结资金流写在同一页，触发条件是投诉率、违规、查处或集中举报，没有给出概率。</dd>
+<dt>适合什么情况</dt><dd>适合在其平台上出售数字内容、并能接受「先打开帮助页确认自己账户走的是哪一档费率」的创作者。在费率页互相打架时，不要把 5.7% 或 13% 写进对外报价当唯一成本。</dd></dl><h4>官方页面</h4><ul class="sources"><li><a href="https://mbd.pub/help/withdraw.md">面包多帮助：提现规则与服务费</a><span class="checked">核对 2026-12-17</span></li></ul><span class="filter-meta" hidden>individual</span></article><article class="card" id="pay-stripe" data-region="overseas" data-entities="overseas" data-name="Stripe"><header><h3>Stripe</h3><span class="badge verified">已核实</span></header><dl><dt>主体要求</dt><dd>全球可用地区页写：Stripe 目前支持下列国家或地区。名单里有香港，没有中国大陆。因此中国大陆的个人或公司不能按该页在当地开立用于收款的 Stripe 账户。不要填写虚假的国家或地址。该页另有 Stripe Atlas，介绍可从世界各地注册美国公司。Atlas 是 Stripe 的产品说明，不是本手册建议你去注册公司；公司设立后的税务和银行义务请自行阅读该页并咨询专业人士。</dd>
+<dt>费率</dt><dd>2026-12-17 打开的定价页写：国内卡每笔成功交易 2.9% + 0.30 美元。同一页写费用因支付方式而异。本地支付方式页写：国际卡加收 1.5%，需要货币转换时加收 1%。定价页正文没有声明这 2.9% 对应哪一个国家的「国内」，按页面所在的默认定价阅读，其他支持地区以该地区定价页为准。</dd>
+<dt>限额</dt><dd>定价页没有给出中国大陆个人的收款限额，因为大陆不在支持名单。单笔限额标为未核实。</dd>
+<dt>提现</dt><dd>支持地区的提现规则本次没有按每一个国家打开，标为未核实。不要根据博客补一个到账天数。</dd>
+<dt>门槛</dt><dd>业务所在地必须在支持名单里。没有月费的说法出现在「按笔收费」的定价结构里，具体以定价页为准。</dd>
+<dt>冻结与风控</dt><dd>使用不真实的主体信息违反的是 Stripe 自己的注册条件。定价页写若风险指标过高，此处不转述没有打开的协议条款。账户受限的概率，定价页没有公布。</dd>
+<dt>适合什么情况</dt><dd>适合业务已经位于 Stripe 支持的国家或地区、向海外用户收款的主体。不适合只有中国大陆身份、也没有支持地区主体的个人开发者。</dd></dl><h4>官方页面</h4><ul class="sources"><li><a href="https://stripe.com/global">Stripe 全球可用地区</a><span class="checked">核对 2026-12-17</span></li>
+<li><a href="https://stripe.com/pricing">Stripe 定价</a><span class="checked">核对 2026-12-17</span></li>
+<li><a href="https://stripe.com/pricing/local-payment-methods">Stripe 本地支付方式定价</a><span class="checked">核对 2026-12-17</span></li></ul><span class="filter-meta" hidden>overseas</span></article><article class="card" id="pay-paddle" data-region="overseas" data-entities="overseas" data-name="Paddle"><header><h3>Paddle</h3><span class="badge partial">部分核实</span></header><dl><dt>主体要求</dt><dd>Paddle 以 Merchant of Record 身份销售。定价页和主服务协议没有在本次打开的正文里列出「中国大陆个人可以注册」或「不可以」。主体资格标为未核实。协议写明供应商仍须自行履行其所在地的法律和税务义务，包括发票。不要把「对方是记录商户」理解成你没有任何纳税义务。</dd>
+<dt>费率</dt><dd>定价页：Checkout 每笔 5% + 50 美分，无月费。主服务协议（最后更新 2026-12-03）写 Paddle Checkout 为建议零售价的 5% 加 0.50 美元；银行转账的发票为建议零售价的 3.5%。协议还写 Checkout Recovery 另收成功挽回金额的 10%。换汇：在公开市场汇率上，主要货币（美元 / 欧元 / 英镑）加 2%，捷克克朗、丹麦克朗、挪威克朗、泰铢加 2.5%，其他货币加 3%。</dd>
+<dt>限额</dt><dd>定价页没有写单笔上限。协议写：当月累计供应商应得超过 100 美元、100 欧元或 100 英镑（或另行约定的更高金额）时，于次月 15 日或之前支付。低于该金额何时支付，本次没有另打开专门页面，标为未核实。</dd>
+<dt>提现</dt><dd>帮助中心写：Paddle 不在已扣过的费用之外再加一笔提现费；当地网络（例如美国 ACH、欧元区 SEPA、英国英镑）通常不另收。付款币种和银行所在国不一致、须走国际电汇时，费用为 15 美元 / 15 欧元 / 15 英镑。Payoneer 按 Payoneer 自己的费用。拒付费帮助中心写为 20 美元 / 英镑 / 欧元，或 40 加元 / 澳元。能否付到中国大陆银行卡，标为未核实。</dd>
+<dt>门槛</dt><dd>定价页的标准方案没有月费。高交易量另有定制价格，页面让人联系他们，没有公开价目。</dd>
+<dt>冻结与风控</dt><dd>协议允许 Paddle 作为记录商户决定对买家的售价。拒付会从你的余额扣除货款和拒付费。中国大陆个人能否通过其审核，未核实，不要先假设可以。</dd>
+<dt>适合什么情况</dt><dd>适合能够使用其支持主体、希望由记录商户处理多地销售税、并接受约 5% + 0.50 美元再加可能的汇兑加点的软件销售。大陆个人能否注册，先不要当作已经核实。</dd></dl><h4>官方页面</h4><ul class="sources"><li><a href="https://www.paddle.com/pricing">Paddle 定价</a><span class="checked">核对 2026-12-17</span></li>
+<li><a href="https://www.paddle.com/legal/terms">Paddle 主服务协议</a><span class="checked">核对 2026-12-17</span><span class="source-note">页面写最后更新 2026-12-03</span></li>
+<li><a href="https://www.paddle.com/help/manage/get-paid/is-there-a-fee-taken-for-payouts">Paddle 帮助：提现是否另收费</a><span class="checked">核对 2026-12-17</span></li>
+<li><a href="https://www.paddle.com/help/manage/risk-prevention/understanding-chargebacks-with-paddle">Paddle 帮助：拒付</a><span class="checked">核对 2026-12-17</span></li></ul><span class="filter-meta" hidden>overseas</span></article><article class="card" id="pay-lemonsqueezy" data-region="overseas" data-entities="overseas" data-name="Lemon Squeezy"><header><h3>Lemon Squeezy</h3><span class="badge partial">部分核实</span></header><dl><dt>主体要求</dt><dd>定价页和费用页页脚为 ©2026 Sold through Link, LLC f/k/a Lemon Squeezy LLC。产品名仍使用 Lemon Squeezy，主体名称已经变更。两页都没有列出中国大陆是否可以注册或收款，主体资格标为未核实。</dd>
+<dt>费率</dt><dd>定价页：每笔 5% + 50 美分，无月费，并写有些付款可能另有费用。费用文档：在平台费之外，美国以外的交易加 1.5%，PayPal 付款加 1.5%，订阅付款加 0.5%。文档举例：法国买家以卡支付含 20% 增值税的 24 美元订单，平台费为 0.50 美元 + 总价的 5% + 1.5% 国际费。</dd>
+<dt>限额</dt><dd>费用页没有写单笔上限，标为未核实。</dd>
+<dt>提现</dt><dd>经 Stripe 提现：美国银行账户免费，美国以外的银行账户每笔提现 1%。经 PayPal：美国账户每笔 0.50 美元，美国以外 3% 且单笔上限 30 美元。能否付到中国大陆银行或大陆 PayPal，标为未核实。</dd>
+<dt>门槛</dt><dd>定价页写电商功能没有月费。邮件营销按订阅人数，500 人以内费用页写 0 美元。低价商品和高交易量可联系定制，没有公开价。</dd>
+<dt>冻结与风控</dt><dd>它同样以记录商户身份处理销售税，费用页写税由平台覆盖的是其平台费所包含的项目，你所在地还要不要为收到的净额申报，页面没有替中国居民做出判断。国际交易的实际扣费高于标价上的 5% + 50 美分。</dd>
+<dt>适合什么情况</dt><dd>适合销售数字产品、能接受「标价费率之外还有国际和 PayPal 加点」、并且账户国家被其接受的卖家。大陆个人是否被接受，未核实。</dd></dl><h4>官方页面</h4><ul class="sources"><li><a href="https://www.lemonsqueezy.com/pricing">Lemon Squeezy 定价</a><span class="checked">核对 2026-12-17</span></li>
+<li><a href="https://docs.lemonsqueezy.com/help/getting-started/fees">Lemon Squeezy 费用说明</a><span class="checked">核对 2026-12-17</span></li></ul><span class="filter-meta" hidden>overseas</span></article><article class="card" id="pay-gumroad" data-region="overseas" data-entities="overseas" data-name="Gumroad"><header><h3>Gumroad</h3><span class="badge partial">部分核实</span></header><dl><dt>主体要求</dt><dd>定价页写如何向创作者付款（直接存款或 PayPal）因国家而异，没有在本次打开的正文里列出中国大陆。能否向大陆个人付款，标为未核实。</dd>
+<dt>费率</dt><dd>两份官方页面不一致，都保留。定价页：通过你的主页或直链，每笔 10% + 0.50 美元；买家从 Discover 市场找到你时每笔 30%。帮助中心：网站销售收 10% + 0.50 美元，并且不含信用卡处理费 2.9% + 0.30 美元，也不含 PayPal 费用；Discover 市场销售为 30%，该 30% 包含处理费。帮助中心还写：一个日历月内已付款销售额达到 2 万美元后，当月其后的新直销改为 5% + 0.50 美元，每月 1 日重置。哪一页是当前对账单口径，本次无法从两份同时公开的页面里消掉矛盾。</dd>
+<dt>限额</dt><dd>两页都没有写单笔上限，标为未核实。</dd>
+<dt>提现</dt><dd>定价页只写付款方式因国家而异。到账周期和大陆银行卡是否可用，标为未核实。</dd>
+<dt>门槛</dt><dd>定价页写没有月费。</dd>
+<dt>冻结与风控</dt><dd>市场销售和直销费率差很多。费率页面互相矛盾时，以你账户里实际扣款和最新帮助页为准，不要只引用 10%。</dd>
+<dt>适合什么情况</dt><dd>适合已经确认自己的国家在其付款范围内、主要靠直链卖数字商品的创作者。在两份费率页一致之前，把成本区间看成「至少要同时读这两页」，而不是一个单一数字。</dd></dl><h4>官方页面</h4><ul class="sources"><li><a href="https://gumroad.com/pricing">Gumroad 定价</a><span class="checked">核对 2026-12-17</span></li>
+<li><a href="https://gumroad.com/help/article/66-gumroads-fees">Gumroad 帮助：费用</a><span class="checked">核对 2026-12-17</span></li></ul><span class="filter-meta" hidden>overseas</span></article><article class="card" id="pay-paypal" data-region="overseas" data-entities="individual,overseas" data-name="PayPal（中国大陆跨境账户费率页）"><header><h3>PayPal（中国大陆跨境账户费率页）</h3><span class="badge partial">部分核实</span></header><dl><dt>主体要求</dt><dd>费率页写明适用于依据 PayPal 中国跨境支付服务用户协议以及 PayPal 全球服务条款、在贝宝支付开立的账户，相关市场包括中国大陆。同一页第一段写：所列费用不适用于依据 PayPal 支付服务用户协议、在贝宝支付（北京）有限公司开立的账户。因此大陆用户可能面对两套协议，本行数字只覆盖跨境协议那一套。个人还是只能企业开户，该费率页没有分开写，标为未核实。</dd>
+<dt>费率</dt><dd>商业交易的国际交易收款：中国大陆收款人 4.40% + 固定费用。收到美元时固定费用 0.30 美元，收到欧元 0.35 欧元，收到英镑 0.20 英镑。页面最后更新写的是 2025-06-18，本次于 2026-12-17 打开，中间有没有更动以页面现文为准。小额付款（须预先申请，且适用于账户内全部商业收款）：其他国际小额付款 6.00% + 较小的固定费用，美元固定费用 0.05 美元。在线卡付款服务的国际交易高级版为 4.10% + 固定费用，须另行申请。</dd>
+<dt>限额</dt><dd>费率页没有写收款总额上限。它写：若投诉、撤销、退单过多，PayPal 可提前 30 天通知，把费率的百分比部分上调，最高每笔加 5.00%。未使用其要求的付款按钮，可在提前 30 天通知后每笔加 1.00%。</dd>
+<dt>提现</dt><dd>从企业账户提现到中国大陆银行：电汇每笔 35.00 美元。提现到美国银行账户也是每笔 35.00 美元。其他情况下的货币兑换费率为 2.5%；发送付款或接收退款时的兑换，美元和加元为在基础汇率上 3.50%，页面表格中多币种为 4.00%。商业交易退款不另收费，但原来收取的费用不退还。</dd>
+<dt>门槛</dt><dd>页面没有写开户费或月费。小额费率须申请并获得预先批准。</dd>
+<dt>冻结与风控</dt><dd>争议解决费：美元标准 8.00 美元，高额 16.00 美元。退单费美元 10.00 美元。电汇信息错误导致银行退回时，页面写从 PayPal 电汇提现失败收取 15.00 美元。账户被限制的概率没有公布。结汇到人民币的额度和路径，本次没有核对国家外汇管理局的具体数字，标为未核实，本手册不写结汇操作。</dd>
+<dt>适合什么情况</dt><dd>适合已按跨境协议开立大陆 PayPal 账户、向境外买家收商业款项，并能接受国际收款约 4.40% 加固定费、以及每笔 35 美元电汇提现费的人。不适合拿这份费率去描述「贝宝支付（北京）支付服务用户协议」下的那一类账户。</dd></dl><h4>官方页面</h4><ul class="sources"><li><a href="https://www.paypal.com/c2/business/paypal-business-fees">PayPal 商家费用（中国大陆市场页）</a><span class="checked">核对 2026-12-17</span><span class="source-note">页面写最后更新日期 2025-06-18</span></li></ul><span class="filter-meta" hidden>individual overseas</span></article></div>
+      </div>
+    </section>
+    <section id="faq">
+      <div class="wrap">
+        <h2>常见问题</h2>
+        <div class="panel prose"><details><summary>接了支付，是不是还要办电信增值业务备案或增值电信许可证？</summary><p class="pain">讨论里的原问题：有人在讨论里说：国内必须备案，如果有支付，还要有电信增值业务备案；支付都要有营业执照才能申请。 <a href="https://linux.do/t/topic/2729586">来源帖</a>。回答不把帖子当成法规。</p><p>「有支付按钮」和「要不要增值电信业务经营许可证」不是同一句话。支付是收款安排，许可证看的是你在不在经营增值电信业务、以及是不是经营性互联网信息服务。</p>
+<p>《互联网信息服务管理办法》把通过互联网向上网用户有偿提供信息或网页制作等服务定义为经营性，对经营性实行许可，并写明非经营性互联网信息服务提供者不得从事有偿服务。未取得许可从事经营性互联网信息服务的，条文写有责令改正、没收违法所得和罚款。</p>
+<p>湖北省通信管理局 2025-11-04 的问答另写了几类无需取得《增值电信业务经营许可证》的情形，主语是企业：自营销售自身或其他企业的商品或服务且没有他人入驻；自行发布信息而不是给他人提供信息发布平台；依托微信、支付宝等平台里的小程序、公众号、视频号、H5 或线上店铺，且没有其他独立运营平台。个人能不能直接援引这几条，问答没有写。</p>
+<p>真要申请增值电信业务经营许可，政务服务平台摘录的条件是：经营者为依法设立的公司；省内经营注册资本最低限额 100 万元，全国或跨省 1000 万元。个人和个体工商户对不上「公司」这一条。</p>
+<p>所以：不能从「我加上了微信支付」推出「必须先办增值电信许可证」，也不能推出「一定不用办」。先看你是自营卖自己的工具，还是在做别人入驻的平台；主体是个人、个体户还是公司。拿不准时问住所地通信管理局，或请处理电信许可的专业人士看你的页面。本手册不替你做这个定性。</p></details><details><summary>没有营业执照，支付是不是一定申请不下来？</summary><p class="pain">讨论里的原问题：同一类讨论里的说法是：支付都要有营业执照才能申请。 <a href="https://linux.do/t/topic/2729586">来源帖</a>。回答不把帖子当成法规。</p><p>不是每一种官方渠道都把营业执照写成硬性条件，也不是没有执照就都能开通。按 2026-12-17 打开的页面：</p>
+<p>微信小程序个人虚拟支付：文档要求个人主体和居民身份证，不要求营业执照；要求类目含「工具」、已认证已备案，月支付限额 10 万元。</p>
+<p>微信支付小微商户：定义就是无营业执照的实体特约商户，但 2026-05-19 的进件准备文档写该功能灰度、暂未开放，且 FAQ 写不支持 H5。不能当成现在就能用的网站收款方案。</p>
+<p>支付宝手机网站支付：开放平台文档汇编的摘要写支持个人账号，同时要求网站已做 ICP 备案且备案主体与账号一致；个人提供营业执照可获得更高额度。额度金额未核实。行业标准费率页把软件开发服务放在 1%。</p>
+<p>爱发电、面包多：帮助页按创作者提现来写，没有把营业执照写成开通条件。面包多写税费由创作者自缴。</p>
+<p>微信支付的软件开发行业规则（个体户 746、企业 711）是给有主体的商户的，费率公示 1%。没有执照就不要填一个别人的执照。</p></details><details><summary>域名解析到国外，为什么备案办不了？不备案能不能上线？</summary><p class="pain">讨论里的原问题：讨论里的说法包括：解析到国外的域名无法备案；备案域名的主解析不能在国外，需要国内服务器或国内 CDN；服务器和域名都要备案。 <a href="https://linux.do/t/topic/2729586">来源帖</a>。回答不把帖子当成法规。</p><p>阿里云帮助中心写：域名解析指向中国内地服务器并开通 Web 服务时，需要 ICP 备案；指向境外服务器（帮助页举例包括中国香港）则写无需 ICP 备案。另一篇写：未备案且解析到阿里云中国内地服务器，会被监测并阻断访问。</p>
+<p>这和「想备案也备不上」是一件事的两面。备案要有中国内地的接入服务提供者，代你把解析到该接入上的网站提交进备案系统。域名若只解析到境外地址，境内接入商无法按「这个域名使用我的内地接入」去备案。工信部规章正文定义的是在境内提供非经营性互联网信息服务，备案表要填服务器放置地；本次没有在规章里找到「解析到国外就不能备案」这八个字，这一句的直接出处是接入商帮助页。</p>
+<p>阿里云帮助同时写：即便不做 ICP 备案，网站若向中国内地提供服务，仍需在开通之日起三十日内做公安联网备案。公安部令第十二条的义务主体写的是法人和其他组织。云厂商要求和规章条文的范围不完全重合，两句都留在备案表里。</p>
+<p>解析到境外因而做不了 ICP 备案，不等于收费、内容和税务上的问题一起消失。</p></details><details><summary>备案审核是不是要一个月？</summary><p class="pain">讨论里的原问题：有人说上次备案审核了一个月。 <a href="https://linux.do/t/topic/2729586">来源帖</a>。回答不把帖子当成法规。</p><p>法定和平台写明的时限不是「一个月」这个词，但日历时间可以接近一个月。</p>
+<p>《非经营性互联网信息服务备案管理办法》第十二条（2024 年修改后的文本）：材料齐全的，省通信管理局应当在二十个工作日内予以备案；材料不齐全的，不予备案，并在二十个工作日内说明理由。二十个工作日大约是四周，还不含你在接入商那里补材料的时间。</p>
+<p>微信小程序备案操作指引（页面标注最后编辑于 2026-12-10）：平台初审 1 到 2 个工作日；工信部短信核验须在 24 小时内完成，否则申请被驳回；各省通信管理局在 1 到 20 个工作日内审核，并写明以实际审核时间为准。</p>
+<p>所以「审了一个月」可以作为别人遇到过的时长来理解，它落在「接入商预审 + 最长约二十个工作日」里说得通。它不是官方承诺的固定天数，也不能理解成一定要等满三十个自然日。</p></details><details><summary>个人收费会不会有税务问题？</summary><p class="pain">讨论里的原问题：讨论里的说法是：以企业形式开展有偿在线服务，可能有税务和合规问题。个人开发者更常见的担心是：钱进了个人账户，要不要申报。 <a href="https://linux.do/t/topic/2729586">来源帖</a>。回答不把帖子当成法规。</p><p>会有纳税上的问题需要你自己核清，但本手册不判断你这笔收入属于经营所得、劳务报酬还是别的项目，也不写税率、起征点或如何少缴。</p>
+<p>面包多帮助页写明：提现收入需创作者自行缴纳所得税款，平台不代缴。爱发电创作者帮助页说明了 6% 的扣除和提现时点，没有写平台是否代缴个人所得税，这一点标为未核实。</p>
+<p>微信支付、支付宝、爱发电、面包多、PayPal 或海外记录商户把钱付给你，都不自动说明税务已经结清。Paddle 的协议写供应商仍须自行处理其所在地的申报和发票义务。</p>
+<p>国家税务总局网站是 https://www.chinatax.gov.cn/ 。具体怎么申报，以税务机关当时的规定和你的主管税务机关为准。用别人的账户收款、或用不透明的代收把收入留在别处，不是处理税务的办法，相关支付风险见灰色方案一节。</p>
+<p>从境外平台把外币转回境内银行，还可能涉及外汇管理。本次没有打开国家外汇管理局页面核对个人便利化额度等具体数字，这些数字标为未核实。本手册不写结汇步骤。</p></details><details><summary>四方支付、易支付或个人码聚合，能不能先用着？</summary><p>本手册不推荐，也不比较哪一种「比较安全」。名称各自指什么、以及《非银行支付机构监督管理条例》里与无证从事支付业务、为非法支付提供渠道、出借支付账户相关的条款，写在「灰色方案」一节。那里没有接入方法。</p>
+<p>如果你已经在用，本手册也不能告诉你怎么改接口或怎么隐藏。需要停用或迁移时，转向本仓库收款表里那些标了官方链接的渠道，并就已经发生的资金和申报咨询持牌机构、银行或专业人士。</p></details><details><summary>微信小程序个人虚拟支付，是不是 2026 年 9 月起已经向个人开放？</summary><p>个人文档（最后编辑于 2026-11-03）已经公开，并写了个人主体、工具类目、月支付限额 10 万元、Android 等 1%、iOS 12%、结算周期和开通步骤。正文用词是平台「将」向个人主体开放，没有写「自 2026 年 9 月 1 日」。</p>
+<p>因此：功能说明和费率可以按该页核对；某一个起始日没有出现在该页正文里，不在本手册里写成已核实的生效日期。以你的小程序后台是否出现开通入口为准。技术服务费总览同时写着工具类主动支付的标准费率是 10%、当前生效是 1%，优惠可能结束。</p></details><details><summary>这些内容是作者自己备案和收款的经验吗？</summary><p>不是。每一条能写成数字或时限的内容，都对应 data 目录里的 source_url，并在 2026-12-17 打开过。打开超时、页面自相矛盾或页面根本没写的，标成部分核实或未核实。</p>
+<p>手册会过时。看到和官方页面不一致时，用仓库的「报告过时信息」议题模板指出条目、官方链接和你打开的日期。</p></details></div>
+      </div>
+    </section>
+    <section id="risks">
+      <div class="wrap">
+        <div class="risk-box prose">
+          <h2>四方支付、易支付、个人码聚合</h2>
+          <p><strong>这里只说明风险。不比较哪一家「更能用」，不写注册、接口、部署、挂码或代收步骤，也不提供程序和商户名。</strong></p>
+          <h3>这几个词在说什么</h3>
+          <ul><li>四方支付：口头上常用来指没有把你签进持牌支付机构、而是在持牌通道外面再包一层代收的安排。</li><li>易支付：口头上常用来指一类把多种收款码拼在一起的程序。具体叫什么名字，不影响下面的风险判断。</li><li>个人码聚合：口头上常用来指经营收款没有进你自己的商户号，而是转到个人收款码或别人的账户。</li></ul>
+          <h3>要知道的风险</h3>
+          <ul><li>《非银行支付机构监督管理条例》第六条写明：未经依法批准，任何单位和个人不得从事或者变相从事支付业务，法律、行政法规和国家另有规定的除外。条例自 2024 年 5 月 1 日起施行。</li><li>同一条例第四十七条写明：未经批准擅自从事或者变相从事支付业务的，由中国人民银行依法取缔，并规定了没收违法所得和罚款。本手册不判断某一种民间叫法是否已经构成这一条，只说明这条存在。</li><li>条例第五十一条把「为非法从事非银行支付业务的单位或者个人提供支付业务渠道」列为持牌机构的违法情形。你接上一层来历不明的接口，资金和合规责任不会因为「接口能跑通」就落到持牌机构头上。</li><li>条例第五十三条提到，任何单位和个人非法买卖、出租、出借支付账户的，由有关主管部门依照有关法律、行政法规处罚。把账户或收款码交给聚合方使用，要对上这一句自己评估。</li><li>钱若不进以你为名的商户账户，停付、挪用和无法对账的风险由你自己承担。本手册没有、也不会给出「哪一种代收比较不容易冻」的数据，因为那不是官方披露的数字。</li><li>用这些方式把本应申报的收款藏起来，不能当成税务上的解决方案。税务问题见常见问题，这里不提供规避办法。</li></ul>
+          <ul class="sources"><li><a href="https://www.gov.cn/gongbao/2024/issue_11086/202401/content_6924970.html">非银行支付机构监督管理条例（国务院令第 768 号）</a><span class="checked">核对 2026-12-17</span></li></ul>
+        </div>
+      </div>
+    </section>
+    <section id="sources">
+      <div class="wrap prose">
+        <h2>数据和更新</h2>
+        <p>正文由 <code>data/*.json</code> 生成。改费率时先改数据文件里的 <code>source_url</code> 和 <code>checked_at</code>，再运行 <code>python3 scripts/build_site.py</code>。贡献方式和过时信息的议题模板见仓库里的 CONTRIBUTING。</p>
+        <p>内容以 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh">CC BY-SA 4.0</a> 授权。生成脚本和本页里的筛选脚本以 MIT 授权，见仓库 <code>LICENSE-MIT</code>。</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">核对日期 2026-12-17。页面不是作者的亲身经验。官方页面和本页不一致时，以官方为准。</div>
+  </footer>
+  <script src="vendor/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "strict", fontFamily: "PingFang SC, Microsoft YaHei, sans-serif" });
+    const buttons = Array.from(document.querySelectorAll(".filters button"));
+    const cards = Array.from(document.querySelectorAll("#pay-cards .card"));
+    const rows = Array.from(document.querySelectorAll("#pay-table tr"));
+    const search = document.getElementById("pay-search");
+    const count = document.getElementById("pay-count");
+    let active = "all";
+    function show(card) {
+      const region = card.dataset.region;
+      const entities = card.dataset.entities.split(",");
+      const name = card.dataset.name;
+      const q = search.value.trim();
+      const regionOk = active === "all" || active === region || entities.includes(active);
+      const textOk = !q || name.includes(q);
+      return regionOk && textOk;
+    }
+    function apply() {
+      let visible = 0;
+      cards.forEach((card, index) => {
+        const ok = show(card);
+        card.hidden = !ok;
+        rows[index].hidden = !ok;
+        if (ok) visible += 1;
+      });
+      count.textContent = "显示 " + visible + " / " + cards.length + " 种";
+    }
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        active = button.dataset.filter;
+        buttons.forEach((item) => item.setAttribute("aria-pressed", item === button ? "true" : "false"));
+        apply();
+      });
+    });
+    search.addEventListener("input", apply);
+    apply();
+  </script>
+</body>
+</html>

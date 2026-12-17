@@ -1,0 +1,34 @@
+name: 报告过时信息
+description: 某一条费率、限额或政策已经和官方页面不一致
+title: "[过时] "
+body:
+  - type: input
+    id: item
+    attributes:
+      label: 哪一条过时了
+      description: 写出 data 文件里的 id 或页面上的小标题，例如 wechat-virtual-individual 的费率。
+      placeholder: payments.json 里的某条
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: 官方页面链接
+      description: 请贴产品或主管部门自己的页面，不要贴转载。
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: diff
+    attributes:
+      label: 官方页面现在怎么写，仓库里怎么写
+      description: 只写你在官方页面上看到的句子。不要附上灰色收款的接法。
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: 你打开官方页面的日期
+      placeholder: 2026-12-17
+    validations:
+      required: true
